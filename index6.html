@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SCAM message</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+/* ===== PAGE ===== */
+body {
+  margin: 0;
+  height: 100vh;
+  background: #283271; /* TRUE SPIDERMAN BLUE */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Press Start 2P', cursive;
+}
+
+/* ===== CARD ===== */
+.card {
+  width: 460px;
+  padding: 35px;
+  background: white;
+  border: 4px solid black;
+  border-radius: 18px;
+  text-align: center;
+  position: relative;
+}
+
+/* ===== WEB ===== */
+.web-line {
+  width: 4px;
+  height: 60px;
+  background: black;
+  margin: 0 auto;
+}
+
+/* ===== SPIDERMAN IMAGE ===== */
+.spiderman-img {
+  width: 170px;
+  display: block;
+  margin: 0 auto 15px;
+  transform-origin: top center;
+  animation: spideySwing 2.8s ease-in-out infinite;
+}
+
+/* ===== SWING ===== */
+@keyframes spideySwing {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(5deg); }
+  50%  { transform: rotate(0deg); }
+  75%  { transform: rotate(-5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* ===== QUESTION ===== */
+h2 {
+  font-size: 13px;
+  margin: 18px 0 25px;
+}
+
+/* ===== BUTTON AREA ===== */
+.buttons {
+  position: relative;
+  width: 100%;
+  height: 70px;
+}
+
+/* ===== BUTTONS (LOCKED SIZE) ===== */
+button {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  width: 64px;
+  height: 32px;
+  padding: 0;
+  border: 3px solid black;
+  cursor: pointer;
+  position: absolute;
+  background: white;
+  box-sizing: border-box;
+}
+
+/* YES */
+#yes {
+  background: red;
+  color: white;
+  left: 110px;
+}
+
+/* NO */
+#no {
+  right: 110px;
+}
+
+/* ===== BOTTOM TEXT ===== */
+.bottom-text {
+  margin-top: 25px;
+  font-size: 9px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+  <div class="web-line"></div>
+
+  <img src="./spiderman.png" class="spiderman-img" alt="Spiderman">
+
+
+  <h2 id="question"></h2>
+
+  <div class="buttons">
+    <button id="yes">YES</button>
+    <button id="no">NO</button>
+  </div>
+
+  <div class="bottom-text">
+    ("NO" seems a bit shy 😈)
+  </div>
+
+</div>
+
+<script>
+/* NAME */
+const crushName = "Zayd";
+document.getElementById("question").innerText =
+  `${crushName}, will you be my Valentine?`;
+
+/* NO RUNS AWAY */
+const noBtn = document.getElementById("no");
+const box = document.querySelector(".buttons");
+
+function moveNo() {
+  const maxX = box.clientWidth - noBtn.offsetWidth;
+  const maxY = box.clientHeight - noBtn.offsetHeight;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseenter", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+/* YES SOUND */
+function playBeep() {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const osc = ctx.createOscillator();
+  osc.type = "square";
+  osc.frequency.value = 700;
+  osc.connect(ctx.destination);
+  osc.start();
+  setTimeout(() => {
+    osc.stop();
+    ctx.close();
+  }, 150);
+}
+
+document.getElementById("yes").onclick = () => {
+  playBeep();
+  setTimeout(() => alert("🕷️ YOU’VE BEEN SCAMMED INTO LOVE 🖤"), 100);
+};
+</script>
+
+</body>
+</html>
